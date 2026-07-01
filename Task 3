@@ -1,0 +1,139 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+html = """
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Templates and Dynamic Content</title>
+
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f4f4;
+            margin:0;
+        }
+
+        header{
+            background:#007BFF;
+            color:white;
+            padding:20px;
+            text-align:center;
+        }
+
+        nav{
+            background:#333;
+            padding:10px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:15px;
+            font-size:18px;
+        }
+
+        nav a:hover{
+            color:yellow;
+        }
+
+        .container{
+            width:80%;
+            margin:30px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h2{
+            color:#007BFF;
+        }
+
+        footer{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:30px;
+        }
+
+        button{
+            background:#007BFF;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Soft Nexis</h1>
+    <h3>Task 3 - Templates and Dynamic Content</h3>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+</nav>
+
+<div class="container">
+
+<h2>Welcome {{ name }}</h2>
+
+<p><b>Course :</b> {{ course }}</p>
+
+<p>
+This webpage demonstrates dynamic content using the Jinja2
+template engine in Flask.
+</p>
+
+<p>
+The values shown above are passed from Python to HTML.
+</p>
+
+<button>Learn More</button>
+
+</div>
+
+<footer>
+
+<p>© 2026 Soft Nexis</p>
+
+</footer>
+
+</body>
+</html>
+"""
+
+@app.route("/")
+def home():
+    return render_template_string(
+        html,
+        name="Kalyani",
+        course="Python Full Stack Development"
+    )
+
+@app.route("/about")
+def about():
+    return render_template_string("""
+    <h1>About Page</h1>
+    <h2>Template Example</h2>
+    <p>This page also uses Jinja2 rendering.</p>
+    <a href="/">Go Back</a>
+    """)
+
+if __name__ == "__main__":
+    app.run(debug=True)
